@@ -1,0 +1,322 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #22c55e; --green-dark: #15803d; --green-light: #dcfce7;
+    --gray-900: #111827; --gray-800: #1f2937; --gray-600: #4b5563;
+    --gray-200: #e5e7eb; --gray-100: #f3f4f6; --white: #ffffff;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  body, html { background: transparent; font-family: var(--font-sans, system-ui, sans-serif); }
+  .app { max-width: 390px; margin: 0 auto; background: #f8fafc; min-height: 100vh; }
+
+  .hero { background: var(--gray-900); padding: 28px 20px 24px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; background: rgba(34,197,94,0.07); border-radius: 50%; }
+  .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .logo-icon { width: 48px; height: 48px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; }
+  .brand-name { text-align: left; }
+  .brand-top { font-size: 11px; font-weight: 500; color: var(--green); letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand-main { font-size: 17px; font-weight: 700; color: var(--white); line-height: 1.2; }
+  .pulse-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); border-radius: 20px; padding: 5px 12px; margin-bottom: 14px; }
+  .pulse-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+  .badge-text { font-size: 12px; font-weight: 600; color: var(--green); }
+  .hero-tagline { font-size: 15px; color: #d1d5db; line-height: 1.5; margin-bottom: 20px; }
+  .hero-tagline strong { color: var(--white); }
+  .btn-call { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: var(--gray-900); font-size: 16px; font-weight: 700; padding: 14px 24px; border-radius: var(--radius); border: none; cursor: pointer; width: 100%; transition: background 0.15s; }
+  .btn-call:hover { background: #16a34a; }
+  .btn-call i { font-size: 20px; }
+
+  .section { padding: 20px 16px; }
+  .section-title { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+  .section-sub { font-size: 12px; color: var(--gray-600); margin-bottom: 14px; }
+
+  .plague-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .plague-btn { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius); padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.15s; position: relative; }
+  .plague-btn.active { border-color: var(--green); background: var(--green-light); }
+  .plague-btn .p-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .plague-btn .p-name { font-size: 12px; font-weight: 600; color: var(--gray-900); display: block; line-height: 1.3; }
+  .plague-btn .p-badge { font-size: 10px; color: var(--green-dark); background: var(--green-light); border-radius: 4px; padding: 2px 6px; display: inline-block; margin-top: 4px; font-weight: 600; }
+
+  .prop-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .prop-tab { flex: 1; min-width: 90px; background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 8px 6px; font-size: 11px; font-weight: 600; color: var(--gray-600); cursor: pointer; text-align: center; transition: all 0.15s; }
+  .prop-tab.active { border-color: var(--green); color: var(--green-dark); background: var(--green-light); }
+
+  .rooms-control { background: var(--white); border: 0.5px solid var(--gray-200); border-radius: var(--radius); padding: 16px; }
+  .rooms-label { font-size: 12px; color: var(--gray-600); margin-bottom: 10px; }
+  .rooms-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .room-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gray-200); background: var(--white); font-size: 14px; font-weight: 700; color: var(--gray-800); cursor: pointer; transition: all 0.15s; }
+  .room-btn.active { background: var(--gray-900); border-color: var(--gray-900); color: var(--white); }
+
+  .quote-box { background: var(--gray-900); border-radius: var(--radius); padding: 16px; margin-top: 14px; text-align: center; }
+  .quote-from { font-size: 11px; color: #9ca3af; margin-bottom: 4px; }
+  .quote-price { font-size: 28px; font-weight: 800; color: var(--green); }
+  .quote-note { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+
+  .wa-form { background: var(--white); border-radius: var(--radius); border: 0.5px solid var(--gray-200); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .wa-form label { font-size: 12px; font-weight: 600; color: var(--gray-800); display: block; margin-bottom: 3px; }
+  .wa-form input, .wa-form select { width: 100%; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 13px; color: var(--gray-900); background: var(--gray-100); outline: none; }
+  .wa-form input:focus, .wa-form select:focus { border-color: var(--green); background: var(--white); }
+  .sched-btns { display: flex; gap: 8px; }
+  .sched-btn { flex: 1; padding: 9px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--gray-600); background: var(--white); cursor: pointer; transition: all 0.15s; text-align: center; }
+  .sched-btn.active { border-color: var(--green); color: var(--green-dark); background: var(--green-light); }
+
+  .btn-wa { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25d366; color: var(--white); font-size: 15px; font-weight: 700; padding: 15px 20px; border-radius: var(--radius); border: none; cursor: pointer; width: 100%; margin-top: 6px; transition: background 0.15s; }
+  .btn-wa:hover { background: #1ebe5d; }
+  .btn-wa i { font-size: 20px; }
+
+  .msg-preview { background: #e7fce9; border: 1px solid #bbf7d0; border-radius: var(--radius); padding: 14px; margin-top: 12px; display: none; }
+  .msg-preview.show { display: block; }
+  .msg-header { font-size: 11px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .msg-body { font-size: 13px; color: var(--gray-800); line-height: 1.6; background: var(--white); padding: 10px 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--green); }
+
+  .trust-grid { display: flex; flex-direction: column; gap: 10px; }
+  .trust-card { background: var(--white); border: 0.5px solid var(--gray-200); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
+  .trust-icon { width: 40px; height: 40px; min-width: 40px; background: var(--green-light); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+  .trust-icon i { font-size: 20px; color: var(--green-dark); }
+  .trust-title { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+  .trust-desc { font-size: 12px; color: var(--gray-600); line-height: 1.4; }
+
+  .footer { background: var(--gray-900); padding: 20px 16px; text-align: center; }
+  .footer-name { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .footer-info { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+  .footer-green { color: var(--green); }
+
+  .divider { height: 6px; background: var(--gray-100); }
+</style>
+
+<div class="app">
+  <h2 class="sr-only">Fumigaciones Profesionales Trébol — App móvil de cotización y agendado urgente</h2>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-wrap">
+      <div class="logo-icon" aria-hidden="true">🍀</div>
+      <div class="brand-name">
+        <div class="brand-top">Fumigaciones Profesionales</div>
+        <div class="brand-main">Trébol</div>
+      </div>
+    </div>
+    <div class="pulse-badge">
+      <div class="pulse-dot"></div>
+      <span class="badge-text">Atención de Emergencias 24/7</span>
+    </div>
+    <p class="hero-tagline"><strong>30 años especializados</strong> en exterminación de chinches y plagas. Servicio Urbano 24 Horas.</p>
+    <button class="btn-call" onclick="window.open('tel:3310481830')">
+      <i class="ti ti-phone-call" aria-hidden="true"></i>
+      Llamar ahora · 33 1048 1830
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SELECTOR DE PLAGA -->
+  <div class="section">
+    <div class="section-title">¿Qué plaga detectaste?</div>
+    <div class="section-sub">Selecciona para obtener precio estimado al instante</div>
+    <div class="plague-grid" id="plagueGrid">
+      <button class="plague-btn active" data-plague="Chinches" onclick="selectPlague(this)">
+        <span class="p-icon">🪲</span>
+        <span class="p-name">Chinches</span>
+        <span class="p-badge">⭐ Especialidad</span>
+      </button>
+      <button class="plague-btn" data-plague="Cucarachas / Chiripas" onclick="selectPlague(this)">
+        <span class="p-icon">🪳</span>
+        <span class="p-name">Cucarachas / Chiripas</span>
+      </button>
+      <button class="plague-btn" data-plague="Roedores" onclick="selectPlague(this)">
+        <span class="p-icon">🐀</span>
+        <span class="p-name">Roedores</span>
+      </button>
+      <button class="plague-btn" data-plague="Termitas / Otras plagas" onclick="selectPlague(this)">
+        <span class="p-icon">🐜</span>
+        <span class="p-name">Termitas / Otras plagas</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- COTIZADOR -->
+  <div class="section">
+    <div class="section-title">Cotizador instantáneo</div>
+    <div class="section-sub">Ajusta los parámetros para ver el estimado base</div>
+    <div class="prop-tabs" id="propTabs">
+      <button class="prop-tab active" data-prop="Casa / Departamento" onclick="selectProp(this)">🏠 Casa / Depto</button>
+      <button class="prop-tab" data-prop="Local Comercial" onclick="selectProp(this)">🏪 Local Comercial</button>
+      <button class="prop-tab" data-prop="Bodega / Empresa" onclick="selectProp(this)">🏭 Bodega / Empresa</button>
+    </div>
+    <div class="rooms-control">
+      <div class="rooms-label" id="roomsLabel">Número de habitaciones</div>
+      <div class="rooms-btns" id="roomsBtns">
+        <button class="room-btn active" data-rooms="1" onclick="selectRooms(this)">1</button>
+        <button class="room-btn" data-rooms="2" onclick="selectRooms(this)">2</button>
+        <button class="room-btn" data-rooms="3" onclick="selectRooms(this)">3</button>
+        <button class="room-btn" data-rooms="4" onclick="selectRooms(this)">4</button>
+        <button class="room-btn" data-rooms="5" onclick="selectRooms(this)">5+</button>
+      </div>
+    </div>
+    <div class="quote-box">
+      <div class="quote-from" id="quoteFrom">Estimado para Casa · Chinches · 1 habitación</div>
+      <div class="quote-price" id="quotePrice">$800 – $1,200 MXN</div>
+      <div class="quote-note">Precio base orientativo · Confirmación gratuita por WhatsApp</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FORMULARIO WHATSAPP -->
+  <div class="section">
+    <div class="section-title">Solicita servicio urgente</div>
+    <div class="section-sub">Recibe respuesta en menos de 5 minutos vía WhatsApp</div>
+    <div class="wa-form">
+      <div>
+        <label for="waNombre">Nombre completo</label>
+        <input type="text" id="waNombre" placeholder="Ej. María González" />
+      </div>
+      <div>
+        <label for="waDireccion">Colonia / Dirección</label>
+        <input type="text" id="waDireccion" placeholder="Ej. El Colli Urbano, Zapopan" />
+      </div>
+      <div>
+        <label>Plaga detectada</label>
+        <div id="plagueDisplay" style="padding: 10px 12px; background: var(--green-light); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--green-dark); border: 1px solid #bbf7d0;">🪲 Chinches</div>
+      </div>
+      <div>
+        <label>Horario de preferencia</label>
+        <div class="sched-btns">
+          <button class="sched-btn active" id="schedInm" onclick="selectSched('Inmediato')">⚡ Inmediato</button>
+          <button class="sched-btn" id="schedProg" onclick="selectSched('Programado')">📅 Programado</button>
+        </div>
+      </div>
+      <button class="btn-wa" onclick="generateWA()">
+        <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+        Solicitar Exterminador por WhatsApp
+      </button>
+    </div>
+
+    <div class="msg-preview" id="msgPreview">
+      <div class="msg-header">
+        <i class="ti ti-message-check" aria-hidden="true"></i>
+        Mensaje generado — listo para enviar
+      </div>
+      <div class="msg-body" id="msgBody"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONFIANZA TÉCNICA -->
+  <div class="section">
+    <div class="section-title">¿Por qué confiar en Trébol?</div>
+    <div class="section-sub">30 años de experiencia respaldan cada servicio</div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+        <div>
+          <div class="trust-title">Productos 100% autorizados</div>
+          <div class="trust-desc">Usamos marcas certificadas: <strong>Cirano, Guru y DVP</strong>. Seguro para tu familia, mascotas y alimentos.</div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-file-check" aria-hidden="true"></i></div>
+        <div>
+          <div class="trust-title">Garantía total por escrito</div>
+          <div class="trust-desc">Entregamos documento de garantía firmado. Si la plaga regresa, volvemos sin costo adicional.</div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-user-check" aria-hidden="true"></i></div>
+        <div>
+          <div class="trust-title">Técnicos con 30 años de experiencia</div>
+          <div class="trust-desc">Personal certificado y especializado. Conocemos cada especie y el tratamiento más efectivo.</div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <div class="trust-title">Cobertura en toda la ZMG</div>
+          <div class="trust-desc">Zapopan (Colli Urbano), Guadalajara, Tlaquepaque, Tonalá y más. Llegamos a ti hoy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-name">Fumigaciones Profesionales Trébol 🍀</div>
+    <div class="footer-info">
+      <span class="footer-green">33 1048 1830</span> · Zapopan, Jal.<br>
+      El Colli Urbano · Cobertura ZMG<br>
+      Servicio 24 horas · 365 días al año
+    </div>
+  </div>
+</div>
+
+<script>
+  const state = { plague: 'Chinches', prop: 'Casa / Departamento', rooms: 1, sched: 'Inmediato' };
+
+  const prices = {
+    'Casa / Departamento': { base: 700, perRoom: 150 },
+    'Local Comercial':     { base: 1200, perRoom: 250 },
+    'Bodega / Empresa':    { base: 2000, perRoom: 400 }
+  };
+  const plagueMult = { 'Chinches': 1.4, 'Cucarachas / Chiripas': 1.0, 'Roedores': 1.3, 'Termitas / Otras plagas': 1.5 };
+  const plagueEmoji = { 'Chinches': '🪲', 'Cucarachas / Chiripas': '🪳', 'Roedores': '🐀', 'Termitas / Otras plagas': '🐜' };
+  const propLabel = { 'Casa / Departamento': 'habitaciones', 'Local Comercial': 'plantas/áreas', 'Bodega / Empresa': 'plantas/áreas' };
+
+  function updateQuote() {
+    const p = prices[state.prop];
+    const mult = plagueMult[state.plague];
+    const rooms = state.rooms === 5 ? 6 : state.rooms;
+    const low = Math.round((p.base + p.perRoom * (rooms - 1)) * mult / 100) * 100;
+    const high = Math.round(low * 1.5 / 100) * 100;
+    document.getElementById('quotePrice').textContent = '$' + low.toLocaleString() + ' – $' + high.toLocaleString() + ' MXN';
+    const propShort = state.prop.split(' /')[0];
+    document.getElementById('quoteFrom').textContent = 'Estimado para ' + propShort + ' · ' + state.plague + ' · ' + state.rooms + (state.rooms >= 5 ? '+' : '') + ' ' + propLabel[state.prop];
+    document.getElementById('roomsLabel').textContent = 'Número de ' + propLabel[state.prop];
+    const plagueDisplayEl = document.getElementById('plagueDisplay');
+    if (plagueDisplayEl) plagueDisplayEl.textContent = plagueEmoji[state.plague] + ' ' + state.plague;
+  }
+
+  function selectPlague(btn) {
+    document.querySelectorAll('#plagueGrid .plague-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.plague = btn.dataset.plague;
+    updateQuote();
+  }
+
+  function selectProp(btn) {
+    document.querySelectorAll('#propTabs .prop-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.prop = btn.dataset.prop;
+    updateQuote();
+  }
+
+  function selectRooms(btn) {
+    document.querySelectorAll('#roomsBtns .room-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.rooms = parseInt(btn.dataset.rooms);
+    updateQuote();
+  }
+
+  function selectSched(val) {
+    state.sched = val;
+    document.getElementById('schedInm').classList.toggle('active', val === 'Inmediato');
+    document.getElementById('schedProg').classList.toggle('active', val === 'Programado');
+  }
+
+  function generateWA() {
+    const nombre = document.getElementById('waNombre').value.trim() || 'un cliente';
+    const dir = document.getElementById('waDireccion').value.trim() || 'Zapopan, Jal.';
+    const roomsStr = state.rooms >= 5 ? '5 o más' : state.rooms;
+    const propStr = state.prop.toLowerCase();
+    const msg = `Hola Fumigaciones Trébol 🍀, mi nombre es *${nombre}*.\n\nNecesito un servicio *${state.sched.toLowerCase()}* para:\n• Plaga: *${state.plague}*\n• Tipo de propiedad: *${state.prop}*\n• Tamaño: *${roomsStr} ${propLabel[state.prop]}*\n• Dirección / Colonia: *${dir}*\n\n¿Pueden enviar un exterminador? Los contacté por la web. Gracias.`;
+    document.getElementById('msgBody').textContent = msg;
+    const preview = document.getElementById('msgPreview');
+    preview.classList.add('show');
+    preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const encoded = encodeURIComponent(msg);
+    setTimeout(() => window.open('https://wa.me/523310481830?text=' + encoded), 400);
+  }
+</script>
